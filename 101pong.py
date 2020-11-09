@@ -1,8 +1,9 @@
+#!/usr/bin/env python
 from tkinter import*
 import math
 import sys
 
-
+"""
 win = Tk()
 win.title('101_Pong')
 
@@ -36,7 +37,7 @@ def move_up(event):
     if yp < 40:
         yp = yp + 20
     canvas.coords(player,xp,yp)
-
+"""
 #----------------------------------Ball-----------------------------------------
 
 def vector(x, y, z):
@@ -111,16 +112,19 @@ def display(x0, y0, z0, x1, y1, z1, n):
 		print("The ball won’t reach the paddle.")
 
 
-def main(argv):
-	display(argv[1], argv[2], argv[3], argv[4], argv[5], argv[6], argv[7])
+def main(args):
+	display(args[1], args[2], args[3], args[4], args[5], args[6], args[7])
 
 
-argv = sys.argv
+args = sys.argv
+player = vector(0,0,0)
 
-main(argv)
-win.mainloop()
+main(args)
+
+#display(1.1, 3, 5, -7, 9, 2, 4)
 
 
+#win.mainloop()
 #win.bind('<Up>', move_up)
 #win.bind('<Down>', move_down)
 #win.bind('<space>', play)
