@@ -101,18 +101,18 @@ def display(x0, y0, z0, x1, y1, z1, n):
 	time = move(x0, y0, z0, x1, y1, z1, n)
 	s = str(n)
 	ang = angle(diff)
-	print("The velocity vector of the ball is: ")
-	print("(%.2f, %.2f, %.2f)" % diff)
-	print("At time t + " + s + ", ball coordinates will be: ")
-	print("(%.2f, %.2f, %.2f)" % time)
+	sys.stdout.write("The velocity vector of the ball is: \n")
+	sys.stdout.write("(%.2f, %.2f, %.2f)" % diff + "\n")
+	sys.stdout.write("At time t + %.0f" % n + ", ball coordinates will be: \n")
+	sys.stdout.write("(%.2f, %.2f, %.2f)" % time + "\n")
 	if check(x0, y0, z0, x1, y1, z1, n):
-		print("The incidence angle is: ")
+		sys.stdout.write("The incidence angle is: \n")
 		if ang < 0:
 			ang *= -1
 			
-		print("%.2f degrees" % ang)
+		sys.stdout.write("%.2f degrees" % ang + "\n")
 	else:
-		print("The ball won’t reach the paddle.")
+		sys.stdout.write("The ball won’t reach the paddle. \n")
 
 
 def main(args):
