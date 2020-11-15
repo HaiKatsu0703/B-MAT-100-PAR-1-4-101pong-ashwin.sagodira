@@ -56,9 +56,21 @@ def display(x0, y0, z0, x1, y1, z1, n):
 	else:
 		print("The ball won’t reach the paddle.")
 
-
 def main(args):
-	display(float(args[1]), float(args[2]), float(args[3]), float(args[4]), float(args[5]), float(args[6]), float(args[7]))
+	if len(args) != 8:
+		exit(84)
+	if float(args[7]) < 0:
+		exit(84)
+	for arg in args:
+		try:
+			res = float(args[1]), float(args[2]), float(args[3]),
+			float(args[4]), float(args[5]), float(args[6]), int(args[7])
+		except ValueError:
+			exit(84)
+	if isinstance(int(args[7]), float):
+		exit(84)
+	display(float(args[1]), float(args[2]), float(args[3]), float(args[4]),
+	 float(args[5]), float(args[6]), int(args[7]))
 
 
 args = sys.argv
